@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opulex Living - Crafted for the Modern Connoisseur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --almond-beige: #F5E6D3;
+            --dark-beige: #D4C4B0;
+            --accent-green: #6B8E23;
+            --dark-green: #556B2F;
+            --text-dark: #2C2C2C;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--almond-beige) 0%, #FFF8E7 100%);
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        .top-bar {
+            background: var(--text-dark);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .top-bar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent-green);
+            letter-spacing: 3px;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            padding: 5px 10px;
+            display: inline-block;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .logo:hover {
+            border-color: var(--accent-green);
+            letter-spacing: 4px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: var(--text-light);
+            font-style: italic;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 5px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23D4C4B0" width="1200" height="600"/><path fill="%236B8E23" opacity="0.1" d="M0 300 Q300 200 600 300 T1200 300 L1200 600 L0 600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background: var(--accent-green);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 16px;
+            display: inline-block;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Products Section */
+        .products-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--accent-green);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: var(--almond-beige);
+            border: 2px solid var(--dark-beige);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            color: var(--text-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        /* Icon inside filter buttons */
+        .filter-btn .btn-icon svg {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+            fill: currentColor;
+            opacity: 0.95;
+        }
+
+        .sort-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-controls label {
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .sort-controls select {
+            padding: 10px 20px;
+            border: 2px solid var(--dark-beige);
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--dark-beige);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: var(--almond-beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--accent-green);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--accent-green);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-icon svg {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            fill: var(--accent-green);
+            opacity: 0.95;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .bestseller-badge {
+            background: var(--accent-green);
+            color: white;
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Cart & WhatsApp UI (posh redesign) */
+        .cart-button {
+            position: fixed;
+            right: 24px;
+            bottom: 100px;
+            background: linear-gradient(135deg, #2E8B57, #6B8E23);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(43, 70, 43, 0.25), 0 2px 6px rgba(0,0,0,0.12);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-button .cart-icon {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+        }
+
+        .cart-count {
+            background: #fff;
+            color: var(--accent-green);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .whatsapp-chat {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            background: linear-gradient(135deg,#25D366,#128C7E);
+            color: white;
+            border-radius: 999px;
+            padding: 12px 18px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.18), 0 2px 6px rgba(0,0,0,0.12);
+            z-index: 9999;
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            transform: translateZ(0);
+        }
+
+        .whatsapp-chat svg { filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12)); }
+
+        .cart-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(8,10,10,0.45), rgba(8,10,10,0.55));
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            padding: 20px;
+        }
+
+        .cart-modal {
+            background: linear-gradient(180deg,#ffffff,#fbfbfb);
+            width: 95%;
+            max-width: 640px;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+            max-height: 86vh;
+            overflow: auto;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .cart-modal h3 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 14px 0;
+        }
+
+        .cart-item .item-meta {
+            flex: 1;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .qty-controls button {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #e4e4e4;
+            background: #fff;
+            cursor: pointer;
+            min-width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .purchase-button {
+            background: linear-gradient(135deg,#075E54,#0B6A5E);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(7,94,84,0.18);
+        }
+
+        .cart-total-amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent-green);
+            margin-bottom: 15px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-green);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .category-filter {
+                justify-content: center;
+            }
+
+            .sort-controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <!-- Empty top bar - clean aesthetic -->
+            </div>
+        </div>
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">OPULEX LIVING</div>
+                <div class="tagline">Crafted for the Modern Connoisseur</div>
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Living Space</h1>
+            <p>Discover curated collections of premium home essentials</p>
+            <a href="#products" class="cta-button">Explore Collections</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <h2 class="section-title">Our Collections</h2>
+        <p class="section-subtitle">Handpicked luxury items for every room in your home</p>
+
+        <div class="filter-controls">
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">All Products</button>
+                <button class="filter-btn" data-category="home">Home Appliances</button>
+                <button class="filter-btn" data-category="kitchen">Kitchen Appliances</button>
+                <button class="filter-btn" data-category="bathroom">Bathroom Appliances</button>
+                <button class="filter-btn" data-category="bedding">Beddings & Bedroom</button>
+                <button class="filter-btn" data-category="dinnersets">Luxury Dinner Sets</button>
+                <button class="filter-btn" data-category="cookware">Cookware</button>
+                <button class="filter-btn" data-category="organizers">Organizers</button>
+                <button class="filter-btn" data-category="decor">Decor</button>
+                <button class="filter-btn" data-category="humidifiers">Humidifiers & Candles</button>
+                <button class="filter-btn" data-category="outdoor">Camping & Outdoor</button>
+            </div>
+
+            <div class="sort-controls">
+                <label for="sort">Sort by:</label>
+                <select id="sort">
+                    <option value="alphabetical">Alphabetical</option>
+                    <option value="bestselling">Best Selling</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Cart button and WhatsApp chat -->
+    <button id="cartButton" class="cart-button" aria-label="Open cart">
+        <span class="cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="white"><path d="M7 4h-2l-1 2H1v2h2l3.6 7.59-1.35 2.45A1 1 0 0 0 6 19h12v-2H7.42c-.14 0-.25-.09-.29-.22L7 16h9a1 1 0 0 0 .92-.62l3-7A1 1 0 0 0 19 7H6.21l-.94-2zM7 21a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+        </span>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <a class="whatsapp-chat" id="waChat" href="https://wa.me/254719876594" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.88 11.88 0 0 0 12 .5C5.73.5.99 4.98.25 10.7c-.07.43.06.88.35 1.2l-1.3 4.75 4.86-1.28c.32.2.68.31 1.06.31a11.88 11.88 0 0 0 8.4-3.31 11.88 11.88 0 0 0 3.1-8.79 11.9 11.9 0 0 0-3.9-3.58z" fill="#fff"/></svg>
+        <span>Chat</span>
+    </a>
+
+    <div id="cartOverlay" class="cart-modal-overlay" aria-hidden="true">
+        <div class="cart-modal" role="dialog" aria-modal="true" aria-label="Shopping cart">
+            <h3>Your Cart</h3>
+            <div id="cartItemsContainer">
+                <p class="empty-msg">Your cart is empty.</p>
+            </div>
+            <div class="cart-actions">
+                <div id="cartTotal">Total: KSh 0</div>
+                <div style="display:flex; gap:8px;">
+                    <button id="closeCartBtn" class="purchase-button" style="background:#888;">Close</button>
+                    <button id="purchaseBtn" class="purchase-button">Purchase via WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Opulex Living</h3>
+                <p>Crafted for the Modern Connoisseur</p>
+                <p>Bringing luxury and functionality to your home since 2025</p>
+            </div>
+            <div class="footer-section" id="contact">
+                <h3>Contact Us</h3>
+                <p>📍 Magic Business Centre, Wing B. BF06</p>
+                <p>📞 +254719876594</p>
+                <p>✉️ Opulexliving@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <!-- Customer Service section removed as requested -->
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Opulex Living. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data (images from Pexels used as placeholders)
+        const products = [
+            {name: 'Premium Air Purifier', category: 'home', price: 15999, bestseller: true, image: 'https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Smart Coffee Maker', category: 'kitchen', price: 12500, bestseller: true, image: 'https://images.pexels.com/photos/534151/pexels-photo-534151.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Luxury Rainfall Shower Head', category: 'bathroom', price: 8900, bestseller: false, image: 'https://images.pexels.com/photos/1571461/pexels-photo-1571461.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Egyptian Cotton Sheet Set', category: 'bedding', price: 9500, bestseller: true, image: 'https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Fine Bone China Dinner Set', category: 'dinnersets', price: 22000, bestseller: true, image: 'https://images.pexels.com/photos/1114425/pexels-photo-1114425.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Copper Cookware Set', category: 'cookware', price: 18500, bestseller: false, image: 'https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Bamboo Drawer Organizers', category: 'organizers', price: 3500, bestseller: false, image: 'https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Marble Sculpture Accent', category: 'decor', price: 7800, bestseller: false, image: 'https://images.pexels.com/photos/2440471/pexels-photo-2440471.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Ultrasonic Humidifier', category: 'humidifiers', price: 6500, bestseller: true, image: 'https://images.pexels.com/photos/342800/pexels-photo-342800.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Portable Camping Stove', category: 'outdoor', price: 5200, bestseller: false, image: 'https://images.pexels.com/photos/4107279/pexels-photo-4107279.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Robotic Vacuum Cleaner', category: 'home', price: 28000, bestseller: true, image: 'https://images.pexels.com/photos/1571459/pexels-photo-1571459.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Multi-Function Blender', category: 'kitchen', price: 8900, bestseller: false, image: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Heated Towel Rack', category: 'bathroom', price: 11500, bestseller: false, image: 'https://images.pexels.com/photos/1358912/pexels-photo-1358912.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Memory Foam Pillow Set', category: 'bedding', price: 4500, bestseller: false, image: 'https://images.pexels.com/photos/90317/pexels-photo-90317.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Crystal Wine Glasses', category: 'dinnersets', price: 6800, bestseller: false, image: 'https://images.pexels.com/photos/1395967/pexels-photo-1395967.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Cast Iron Dutch Oven', category: 'cookware', price: 9200, bestseller: true, image: 'https://images.pexels.com/photos/373548/pexels-photo-373548.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Wall Mounted Spice Rack', category: 'organizers', price: 2800, bestseller: false, image: 'https://images.pexels.com/photos/2062426/pexels-photo-2062426.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Bohemian Wall Tapestry', category: 'decor', price: 4200, bestseller: false, image: 'https://images.pexels.com/photos/2440471/pexels-photo-2440471.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Aromatherapy Candle Set', category: 'humidifiers', price: 3200, bestseller: true, image: 'https://images.pexels.com/photos/251808/pexels-photo-251808.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'},
+            {name: 'Insulated Camping Chair', category: 'outdoor', price: 4800, bestseller: false, image: 'https://images.pexels.com/photos/1843655/pexels-photo-1843655.jpeg?auto=compress&cs=tinysrgb&h=750&w=1260'}
+        ];
+
+        // Inline SVG icons for categories (used in product cards)
+        const categoryIcons = {
+            home: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V11.5z"/></svg>
+            `,
+            kitchen: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zm5-4h8v2H8V3z"/></svg>
+            `,
+            bathroom: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2s-5 5-5 9a5 5 0 0 0 10 0c0-4-5-9-5-9z"/></svg>
+            `,
+            bedding: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 11v7h2v-3h14v3h2v-7l-10-6-10 6z"/></svg>
+            `,
+            dinnersets: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6"/><path d="M18 6v12"/></svg>
+            `,
+            cookware: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 12a6 6 0 0 0 6 6h6a6 6 0 0 0 6-6V8H2v4z"/></svg>
+            `,
+            organizers: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="6"/><rect x="3" y="11" width="18" height="10"/></svg>
+            `,
+            decor: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4s-6 3-10 7c-3 3-6 9-6 9s6-3 9-6c4-4 7-10 7-10z"/></svg>
+            `,
+            humidifiers: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2s-5 5-5 9a5 5 0 0 0 10 0c0-4-5-9-5-9z"/></svg>
+            `,
+            outdoor: `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l9 18H3L12 2z"/></svg>
+            `
+        };
+
+        // Add an 'all' icon for the All Products button
+        categoryIcons.all = `
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+        `;
+
+        // Inject icons into the category filter buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const cat = btn.dataset.category || btn.textContent.trim().toLowerCase();
+                const icon = categoryIcons[cat] || '';
+                // Preserve the original text (in case it contains children/text nodes)
+                const text = btn.textContent.trim();
+                btn.innerHTML = `
+                    <span class="btn-icon">${icon}</span>
+                    <span class="btn-label">${text}</span>
+                `;
+            });
+        });
+
+        let currentCategory = 'all';
+        let currentSort = 'alphabetical';
+
+        function displayProducts() {
+            const grid = document.getElementById('productGrid');
+            let filteredProducts = products.filter(p => 
+                currentCategory === 'all' || p.category === currentCategory
+            );
+
+            // Sort products
+            switch(currentSort) {
+                case 'alphabetical':
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'bestselling':
+                    filteredProducts.sort((a, b) => b.bestseller - a.bestseller);
+                    break;
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+            }
+
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image"><img src="${product.image}" alt="${product.name}" style="width:100%;height:250px;object-fit:cover;display:block;"></div>
+                    <div class="product-info">
+                        <div class="product-category">
+                            <span class="category-icon">${categoryIcons[product.category] || ''}</span>
+                            <span class="category-label">${product.category}</span>
+                        </div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">KSh ${product.price.toLocaleString()}</div>
+                        ${product.bestseller ? '<span class="bestseller-badge">BESTSELLER</span>' : ''}
+                        <div style="margin-top:12px">
+                            <button class="add-to-cart-btn" data-name="${product.name}" style="padding:8px 12px;border-radius:8px;border:1px solid var(--dark-beige);background:var(--almond-beige);cursor:pointer">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Smooth scroll for contact links and any .short-link elements
+        document.addEventListener('click', function(e) {
+            const target = e.target.closest('a[href="#contact"], .short-link');
+            if (target) {
+                e.preventDefault();
+                const contactEl = document.querySelector('#contact');
+                if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        // Category filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.dataset.category;
+                displayProducts();
+            });
+        });
+
+        // Sort dropdown
+        document.getElementById('sort').addEventListener('change', function() {
+            currentSort = this.value;
+            displayProducts();
+        });
+
+        // Initial display
+        displayProducts();
+
+        // --- Shopping cart logic ---
+        const CART_PHONE = '254719876594'; // WhatsApp phone number (no + or spaces)
+
+        // LocalStorage helpers for cart persistence
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem('opulex_cart');
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                // ensure values are numbers
+                Object.keys(parsed).forEach(k => { parsed[k] = Number(parsed[k]) || 0; });
+                return parsed;
+            } catch (e) {
+                console.error('Failed to load cart', e);
+                return {};
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem('opulex_cart', JSON.stringify(cart));
+            } catch (e) {
+                console.error('Failed to save cart', e);
+            }
+        }
+
+        // Initialize cart from storage
+        const cart = loadCart(); // { productName: quantity }
+
+        function updateCartCount() {
+            const count = Object.values(cart).reduce((s, q) => s + q, 0);
+            document.getElementById('cartCount').textContent = count;
+            // persist count state as well
+            saveCart();
+        }
+
+        function addToCartByName(name) {
+            const prod = products.find(p => p.name === name);
+            if (!prod) return;
+            cart[name] = (cart[name] || 0) + 1;
+            saveCart();
+            updateCartCount();
+        }
+
+        function removeFromCart(name) {
+            delete cart[name];
+            saveCart();
+            updateCartCount();
+        }
+
+        function changeQuantity(name, delta) {
+            if (!cart[name]) return;
+            cart[name] = cart[name] + delta;
+            if (cart[name] <= 0) delete cart[name];
+            saveCart();
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+            const keys = Object.keys(cart);
+            if (!keys.length) {
+                container.innerHTML = '<p class="empty-msg">Your cart is empty.</p>';
+                document.getElementById('cartTotal').textContent = 'Total: KSh 0';
+                return;
+            }
+            let total = 0;
+            keys.forEach(name => {
+                const qty = cart[name];
+                const prod = products.find(p => p.name === name);
+                const lineTotal = prod.price * qty;
+                total += lineTotal;
+
+                const item = document.createElement('div');
+                item.className = 'cart-item';
+                item.innerHTML = `
+                    <div class="item-meta">
+                        <div style="font-weight:700">${prod.name}</div>
+                        <div style="color:#666">KSh ${prod.price.toLocaleString()} each</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="qty-controls">
+                            <button class="qty-btn" data-name="${name}" data-op="dec">-</button>
+                            <div style="min-width:28px;text-align:center">${qty}</div>
+                            <button class="qty-btn" data-name="${name}" data-op="inc">+</button>
+                        </div>
+                        <div style="margin-top:8px;color:#444">KSh ${lineTotal.toLocaleString()}</div>
+                        <button class="remove-item" data-name="${name}" style="margin-top:8px;background:#fff;border:1px solid #ddd;padding:6px;border-radius:6px;cursor:pointer">Remove</button>
+                    </div>
+                `;
+
+                container.appendChild(item);
+            });
+            document.getElementById('cartTotal').textContent = `Total: KSh ${total.toLocaleString()}`;
+
+            // Attach listeners for qty and remove
+            container.querySelectorAll('.qty-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const name = this.dataset.name;
+                    const op = this.dataset.op;
+                    changeQuantity(name, op === 'inc' ? 1 : -1);
+                });
+            });
+            container.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const name = this.dataset.name;
+                    removeFromCart(name);
+                    renderCartItems();
+                });
+            });
+        }
+
+        // Cart modal open/close
+        const cartButton = document.getElementById('cartButton');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const purchaseBtn = document.getElementById('purchaseBtn');
+
+        cartButton.addEventListener('click', function() {
+            renderCartItems();
+            cartOverlay.style.display = 'flex';
+            cartOverlay.setAttribute('aria-hidden', 'false');
+        });
+        closeCartBtn.addEventListener('click', function() {
+            cartOverlay.style.display = 'none';
+            cartOverlay.setAttribute('aria-hidden', 'true');
+        });
+        cartOverlay.addEventListener('click', function(e) {
+            if (e.target === cartOverlay) {
+                cartOverlay.style.display = 'none';
+                cartOverlay.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // Purchase -> open WhatsApp with prefilled message
+        purchaseBtn.addEventListener('click', function() {
+            const keys = Object.keys(cart);
+            if (!keys.length) {
+                alert('Your cart is empty.');
+                return;
+            }
+            let total = 0;
+            let lines = ['Hello, I would like to place an order for the following items:'];
+            keys.forEach(name => {
+                const qty = cart[name];
+                const prod = products.find(p => p.name === name);
+                const lineTotal = prod.price * qty;
+                total += lineTotal;
+                lines.push(`- ${prod.name} (Qty: ${qty}) — KSh ${lineTotal.toLocaleString()}`);
+            });
+            lines.push(`Total: KSh ${total.toLocaleString()}`);
+            lines.push('Please confirm availability and shipping details.');
+
+            const message = encodeURIComponent(lines.join('\n'));
+            const waUrl = `https://wa.me/${CART_PHONE}?text=${message}`;
+            window.open(waUrl, '_blank');
+            // Clear the cart after initiating purchase and persist the change
+            Object.keys(cart).forEach(k => delete cart[k]);
+            saveCart();
+            updateCartCount();
+            renderCartItems();
+            // Close the cart modal if open
+            if (cartOverlay) {
+                cartOverlay.style.display = 'none';
+                cartOverlay.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // Expose add-to-cart button behavior: attach to dynamically created product cards
+        function wireAddToCartButtons() {
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                if (btn.dataset.bound) return; // avoid double-binding
+                btn.dataset.bound = '1';
+                btn.addEventListener('click', function() {
+                    const name = this.dataset.name;
+                    addToCartByName(name);
+                });
+            });
+        }
+
+        // Re-wire add-to-cart buttons after rendering products
+        const originalDisplayProducts = displayProducts;
+        displayProducts = function() {
+            originalDisplayProducts();
+            wireAddToCartButtons();
+            updateCartCount();
+        };
+
+    // Re-run once so initial render gets wired
+    displayProducts();
+    // Ensure cart count reflects persisted cart on load
+    updateCartCount();
+
+    </script>
+</body>
+</html>
